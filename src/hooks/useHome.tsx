@@ -1,7 +1,7 @@
 import * as React from "react";
 
 type IHomeContext = {
-    ref: React.RefObject<HTMLDivElement> | undefined;
+    ref: React.RefObject<HTMLDivElement | null> | undefined;
     scrollToHome: () => void;
 }
 

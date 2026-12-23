@@ -33,7 +33,7 @@ export const MainPage: React.FC = () => {
  */
 
 const useSections = () => {
-    const handleScrollToRef = React.useCallback((ref: React.RefObject<HTMLDivElement>) => () => ref.current?.scrollIntoView({behavior: 'smooth'}), []);
+    const handleScrollToRef = React.useCallback((ref: React.RefObject<HTMLDivElement | null>) => () => ref.current?.scrollIntoView({behavior: 'smooth'}), []);
 
     const aboutRef = React.useRef<HTMLDivElement>(null);
     const workRef = React.useRef<HTMLDivElement>(null);
