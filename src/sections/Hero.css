@@ -1,0 +1,145 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.intro {
+  position: relative;
+  z-index: 1;
+  padding: clamp(32px, 12vh, 140px) var(--gutter) 32px;
+}
+
+.tagline {
+  margin-top: 16px;
+  color: var(--crimson);
+  font-size: 1.25rem;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 28px 0 16px -10px;
+}
+
+.menu a {
+  padding: 6px 10px;
+  background: linear-gradient(var(--ink), var(--ink)) left / 0 100% no-repeat;
+  color: inherit;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.3;
+  text-decoration: none;
+  transition: 0.3s ease-out;
+  transition-property: background-size, color;
+}
+
+.menu a:focus-visible {
+  background-size: 100% 100%;
+  color: #fff;
+}
+
+/* Touch screens keep :hover after a tap, so only use it with a real pointer. */
+@media (hover: hover) {
+  .menu a:hover {
+    background-size: 100% 100%;
+    color: #fff;
+  }
+}
+
+.social {
+  display: flex;
+  gap: 4px;
+  margin-left: -9px;
+}
+
+.social a {
+  padding: 9px;
+}
+
+.social img {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.social a:hover {
+  opacity: 0.6;
+}
+
+.art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  /* The height term keeps the flowers below the name on short windows. */
+  width: min(64vw, (100svh - 260px) * 1.6);
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.art figcaption {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 2px 10px;
+  background: #fff;
+  font-size: 0.875rem;
+}
+
+/* One screen tall: the art takes the space left under the menu, cropped at its
+   base if that is less than its full height. */
+@media (width <= 900px) {
+  .hero {
+    height: 100svh;
+    min-height: 500px;
+  }
+
+  .intro {
+    flex: none;
+    padding-top: clamp(32px, 7vh, 72px);
+  }
+
+  .art {
+    position: relative;
+    flex: 0 1 auto;
+    width: 108%;
+    min-height: 0;
+    margin-top: auto;
+    margin-left: -4%;
+    overflow: hidden;
+  }
+
+  .art figcaption {
+    right: calc(4% + 12px);
+    bottom: 12px;
+  }
+}
+
+/* Leaves more room for the art on small phones. */
+@media (width <= 900px) and (height <= 620px) {
+  .intro {
+    padding-block: 20px 12px;
+  }
+
+  .tagline {
+    margin-top: 8px;
+  }
+
+  .menu {
+    margin-block: 14px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu a {
+    transition: none;
+  }
+}

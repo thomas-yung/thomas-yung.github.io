@@ -1,10 +1,20 @@
-import * as React from 'react';
-import { MainPage } from './components/MainPage';
+import { useSectionHistory } from "./scroll/useSectionHistory";
+import { About } from "./sections/About";
+import { Contact } from "./sections/Contact";
+import { Hero } from "./sections/Hero";
+import { Work } from "./sections/Work";
 
-const App: React.FC = () => {
-    return (
-      <MainPage />
-    );
+export const App = () => {
+  useSectionHistory();
+
+  return (
+    <>
+      <Hero />
+      <main>
+        <About />
+        <Work />
+      </main>
+      <Contact />
+    </>
+  );
 };
-
-export default App;

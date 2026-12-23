@@ -1,0 +1,81 @@
+.entries {
+  list-style: none;
+}
+
+/* Place and dates on the left, role and summary on the right. */
+.entry {
+  display: grid;
+  grid-template: "place role" "dates summary" 1fr / minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4px 32px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.entry-place {
+  grid-area: place;
+}
+
+.entry-dates {
+  grid-area: dates;
+  color: var(--muted);
+}
+
+.entry-role {
+  grid-area: role;
+  color: var(--crimson);
+}
+
+.entry-summary {
+  grid-area: summary;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Place and dates share the top line, with the role and summary below. */
+@media (width <= 900px) {
+  .entry {
+    grid-template: "place dates" "role role" "summary summary" / minmax(0, 1fr) auto;
+    gap: 0 12px;
+    padding: clamp(5px, 1svh, 12px) 0;
+  }
+
+  .entry-dates,
+  .entry-role {
+    font-size: clamp(0.9375rem, 2svh, 1.125rem);
+    line-height: 1.45;
+  }
+
+  .entry-summary {
+    font-size: clamp(0.875rem, 1.85svh, 1rem);
+    line-height: 1.4;
+  }
+}
+
+/* No room for summaries on the smallest phones; the CV has them. */
+@media (width <= 600px) and (height <= 655px), (width <= 350px) {
+  .entry-summary {
+    display: none;
+  }
+}
+
+/* Tighter rows so the list fits on a laptop screen. */
+@media (width > 900px) and (height <= 860px), (900px < width <= 1180px) {
+  .entry {
+    row-gap: 0;
+    padding: 10px 0;
+  }
+}
+
+@media (900px < width <= 1180px) {
+  .entry-summary {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+}
+
+@media (900px < width <= 1180px) and (height <= 700px) {
+  .entry {
+    padding: 7px 0;
+  }
+}

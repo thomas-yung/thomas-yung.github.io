@@ -1,0 +1,91 @@
+.section {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 24px 48px;
+  padding: 72px var(--gutter);
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.prose {
+  display: grid;
+  gap: 16px;
+  max-width: 38em;
+}
+
+.lead {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.flower {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: auto;
+  height: min(50svh - 140px, 27vw);
+}
+
+/* Type and spacing scale with the screen height so each section fits. */
+@media (width <= 900px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(6px, 1.4svh, 24px);
+    padding-block: 48px clamp(12px, 2.4svh, 56px);
+  }
+
+  .lead {
+    font-size: clamp(1rem, 2.3svh, 1.3125rem);
+    line-height: 1.35;
+  }
+
+  .has-flower {
+    padding-bottom: 28svh;
+  }
+
+  .has-flower .lead {
+    font-size: 1.25rem;
+  }
+
+  .flower {
+    height: 26svh;
+  }
+}
+
+@media (width <= 900px) and (height <= 620px) {
+  .has-flower {
+    padding-bottom: 23svh;
+  }
+
+  .flower {
+    height: 21svh;
+  }
+}
+
+/* Tighter spacing so every section fits on a laptop screen. */
+@media (width > 900px) and (height <= 860px), (900px < width <= 1180px) {
+  .section {
+    row-gap: 10px;
+    padding-block: 56px 16px;
+  }
+
+  .lead {
+    font-size: 1.25rem;
+  }
+}
+
+/* Narrow desktop windows: give the text more of the width. */
+@media (900px < width <= 1180px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3.6fr);
+    column-gap: 24px;
+  }
+
+  .flower {
+    height: min(36svh, 20vw);
+  }
+}
