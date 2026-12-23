@@ -15,4 +15,4 @@ Make and commit changes on the `dev` branch. `npm run build` type-checks and bui
 
 ## deploy
 
-To deploy, run: `npm run deploy`
+Every push to `dev` is built and deployed to GitHub Pages by [GitHub Actions](.github/workflows/deploy.yml). Pull requests are built but not deployed. To redeploy without a change, run the workflow by hand from the Actions tab.
