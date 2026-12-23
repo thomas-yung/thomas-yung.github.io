@@ -3,5 +3,5 @@ export const links = {
   instagram: "https://www.instagram.com/thomasyung_",
   lastfm: "https://last.fm/user/thomasyung_",
   linkedin: "https://www.linkedin.com/in/thomas-yung-42216b13a",
-  resume: "https://drive.google.com/file/d/1iUfLsJz8YEqU7fhagFJOm5CDZPhfTjW1/view",
+  cv: "https://drive.google.com/file/d/1iUfLsJz8YEqU7fhagFJOm5CDZPhfTjW1/view",
 };

@@ -1,0 +1,41 @@
+.home-link {
+  position: absolute;
+  top: 16px;
+  left: var(--gutter);
+  padding: 8px 0;
+  color: inherit;
+  font-size: 1.125rem;
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+/* The delay stops it flashing up in sections that are only scrolled past. */
+.home-link.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.5s 0.15s;
+}
+
+.home-link:focus-visible {
+  opacity: 1;
+}
+
+.home-link:hover {
+  color: var(--crimson);
+}
+
+@media (width <= 900px) {
+  .home-link {
+    top: 6px;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-link,
+  .home-link.visible {
+    transition: none;
+  }
+}

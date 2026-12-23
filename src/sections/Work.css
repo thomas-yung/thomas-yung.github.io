@@ -1,0 +1,51 @@
+.cv-link {
+  padding: 4px 0;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.work-intro {
+  max-width: 684px;
+}
+
+.education-heading {
+  font-size: clamp(1.125rem, 2.5svh, 1.375rem);
+}
+
+@media (width <= 900px) {
+  .work-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+
+@media (width > 900px) {
+  /* Lets the heading and CV link sit in different columns of the section. */
+  .work-heading {
+    display: contents;
+  }
+
+  /* Level with the intro, at the right edge. */
+  .cv-link {
+    grid-area: 1 / 2;
+    align-self: start;
+    justify-self: end;
+    padding: 6px 0;
+  }
+
+  .work-intro {
+    grid-area: 1 / 2;
+    padding-right: 128px;
+  }
+
+  .work-intro + .entries {
+    grid-column: 2;
+  }
+
+  /* Lines up with the first row beside it. */
+  .education-heading {
+    padding-top: 14px;
+    font-size: 1.625rem;
+  }
+}
